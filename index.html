@@ -26,6 +26,8 @@
     // 값은 CSS --ui-scale(assets/style.scss 맨 아래)과 window.__uiScale(src/rouletteRenderer.ts)에 같이 넣는다.
     (function () {
       function update() {
+        // 이름표를 미니맵 위에 붙이고 미니맵과 같은 비율로 줄인다(미니맵은 화면 폭 1280px보다 좁으면 비례해 줄어듦, 마이곰이·힌콕과 같음)
+        document.documentElement.style.setProperty('--mm-scale', String(Math.min(1, window.innerWidth / 1280)));
         var scale = Math.max(1, (window.outerWidth || window.innerWidth) / 1920);
         window.__uiScale = scale;
         document.documentElement.style.setProperty('--ui-scale', String(scale));

@@ -20,13 +20,22 @@ type Palette = {
   onRed?: string;
   /** 흑백 판: 공·이름·네온·색종이까지 흑백으로 */
   mono?: boolean;
+  /** 밝은 판(입장권): 패널 글씨 색과 캔버스 쪽 색을 따로 정한다 */
+  text?: string;
+  canvas?: { line: string; textSoft: string; accent: string; red: string; ink: string; winnerBackground: string; background: string; minimapBackground: string };
 };
 
 export const DEFAULT_TITLE = '게스트 핀볼';
-export const DEFAULT_COLOR = 'gray';
+export const DEFAULT_COLOR = 'ticket';  // 시안: 종겜핀볼 게스트 '입장권'(2026-12-04)
 const MAX_TITLE_LENGTH = 12;
 
 export const PALETTES: Record<string, Palette> = {
+  // 입장권: 크림 칸 + 남색 테두리·그림자 + 겨자 강조(종겜핀볼 Web 게스트와 같은 값). 경기장 안(바탕·미니맵 안쪽)은 회색 판 그대로.
+  ticket: {
+    label: '입장권', bg: '#efe3cc', band: '#f6ecd9', box: '#fffaf0', line: '#23304a', lineSoft: '#8f816b', ink: '#23304a',
+    accent: '#f2b134', red: '#f2b134', redDeep: '#9c6f14', blue: '#f6ecd9', cyan: '#e5533d', onRed: '#14141c', text: '#14141c',
+    canvas: { line: '#fffaf0', textSoft: '#efe3cc', accent: '#23304a', red: '#f2b134', ink: '#23304a', winnerBackground: 'rgba(255, 250, 240, 0.9)', background: '#0e0f12', minimapBackground: '#202226' },
+  },
   bw: { label: '흑백', bg: '#111111', band: '#2b2b2b', box: '#1c1c1c', line: '#f4f4f4', lineSoft: '#bdbdbd', ink: '#000000', accent: '#ffffff', red: '#ffffff', redDeep: '#8a8a8a', blue: '#3a3a3a', cyan: '#ffffff', onRed: '#000000', mono: true },
   teal: { label: '청록', bg: '#1b2428', band: '#2f4a50', box: '#33454b', line: '#5f7f86', lineSoft: '#a7c4c9', ink: '#0c1214', accent: '#7ee8d0', red: '#c2475a', redDeep: '#6a2233', blue: '#2f7f8f', cyan: '#a7f0e0' },
   navy: { label: '남색', bg: '#1a1c2c', band: '#29366f', box: '#333c57', line: '#566c86', lineSoft: '#94b0c2', ink: '#0d0e17', accent: '#ffcd75', red: '#b13e53', redDeep: '#5d275d', blue: '#3b5dc9', cyan: '#73eff7' },
@@ -40,7 +49,7 @@ export const PALETTES: Record<string, Palette> = {
 };
 
 // 네온 바·장애물 색. auto는 색 판을 따른다(흑백 판은 흰색, 그 밖은 원래의 청록·노랑).
-export const DEFAULT_NEON = 'purple';
+export const DEFAULT_NEON = 'blue';  // 2026-12-04 사용자 "이걸로 일단 냅두자 네온 블루로해가지고"(앞서 purple)
 export const NEONS: Record<string, { label: string; color: string }> = {
   auto: { label: '기본', color: '' },
   white: { label: '흰색', color: '#f4f4f4' },
@@ -83,6 +92,7 @@ function applyColor(key: string) {
     '--dot-blue': palette.blue,
     '--dot-cyan': palette.cyan,
     '--dot-on-red': palette.onRed ?? '#f4f4f4',
+    '--dot-text': palette.text ?? '#f4f4f4',
     '--dot-mark-shadow': palette.mono ? '#6a6a6a' : palette.red,
   };
   for (const [name, value] of Object.entries(css)) {
@@ -101,6 +111,19 @@ function applyColor(key: string) {
   Themes.dark.background = palette.ink;
   Themes.dark.minimapBackground = palette.bg;
   Themes.dark.winnerBackground = rgba(palette.ink, 0.9);
+  document.documentElement.dataset.palette = state.color;
+  DOT.ticket = !!palette.canvas;
+  if (palette.canvas) {
+    const c = palette.canvas;
+    DOT.line = c.line;
+    DOT.textSoft = c.textSoft;
+    DOT.accent = c.accent;
+    DOT.red = c.red;
+    DOT.ink = c.ink;
+    Themes.dark.background = c.background;
+    Themes.dark.minimapBackground = c.minimapBackground;
+    Themes.dark.winnerBackground = c.winnerBackground;
+  }
   applyNeon(state.neon);
 }
 

@@ -285,15 +285,42 @@ export class RouletteRenderer {
     if (panelHeight < 72 * cssScale) return;
 
     ctx.save();
-    ctx.fillStyle = theme.winnerBackground;
-    ctx.fillRect(panelX, panelY, panelWidth, panelHeight);
-    // 모서리가 한 칸 비는 십자 모양 도트 테두리
     const edge = Math.max(2, Math.round(3 * winnerScale * cssScale));
-    ctx.fillStyle = DOT.accent;
-    ctx.fillRect(panelX, panelY - edge, panelWidth, edge);
-    ctx.fillRect(panelX, panelY + panelHeight, panelWidth, edge);
-    ctx.fillRect(panelX - edge, panelY, edge, panelHeight);
-    ctx.fillRect(panelX + panelWidth, panelY, edge, panelHeight);
+    if (DOT.ticket) {
+      // 입장권 판(2026-12-04 사용자 "이건 좀.. 에반데?"): 타이머 상자와 같은 모양으로 — 둥근 모서리, 남색 테두리, 오른쪽 아래 남색 그림자
+      const unit = winnerScale * cssScale;
+      const radius = 10 * unit;
+      const shadow = 6 * unit;
+      const outer = (dx: number, dy: number) => {
+        ctx.beginPath();
+        ctx.roundRect(panelX - edge + dx, panelY - edge + dy, panelWidth + edge * 2, panelHeight + edge * 2, radius + edge);
+      };
+      // 테두리·그림자는 상자 안쪽을 빼고 그린다(상자 바탕이 살짝 투명해도 남색이 비치지 않게)
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, width, height);
+      ctx.roundRect(panelX, panelY, panelWidth, panelHeight, radius);
+      ctx.clip('evenodd');
+      ctx.fillStyle = DOT.accent;
+      outer(shadow, shadow);
+      ctx.fill();
+      outer(0, 0);
+      ctx.fill();
+      ctx.restore();
+      ctx.beginPath();
+      ctx.roundRect(panelX, panelY, panelWidth, panelHeight, radius);
+      ctx.fillStyle = theme.winnerBackground;
+      ctx.fill();
+    } else {
+      ctx.fillStyle = theme.winnerBackground;
+      ctx.fillRect(panelX, panelY, panelWidth, panelHeight);
+      // 모서리가 한 칸 비는 십자 모양 도트 테두리
+      ctx.fillStyle = DOT.accent;
+      ctx.fillRect(panelX, panelY - edge, panelWidth, edge);
+      ctx.fillRect(panelX, panelY + panelHeight, panelWidth, edge);
+      ctx.fillRect(panelX - edge, panelY, edge, panelHeight);
+      ctx.fillRect(panelX + panelWidth, panelY, edge, panelHeight);
+    }
 
     // Keep enlarged pixel art crisp; smooth only when shrinking a source image.
     const marbleImage = getDotMarble(winner.name, winner.hue);
@@ -313,7 +340,7 @@ export class RouletteRenderer {
     const labelY = panelY + panelHeight * .28;
     ctx.fillStyle = DOT.red;
     ctx.fillText('당 첨', panelCenterX + labelShadow, labelY + labelShadow);
-    ctx.fillStyle = DOT.accent;
+    ctx.fillStyle = DOT.ticket ? DOT.winnerLabel : DOT.accent;
     ctx.fillText('당 첨', panelCenterX, labelY);
 
     const characters = Array.from(winner.name);
