@@ -1,0 +1,28 @@
+{
+  "name": "게스트 핀볼",
+  "short_name": "게스트 핀볼",
+  "id": "../",
+  "icons": [
+    {
+      "src": "guest-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "guest-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "start_url": "../",
+  "scope": "../",
+  "theme_color": "#0e0f12",
+  "background_color": "#0e0f12",
+  "display_override": [
+    "fullscreen",
+    "minimal-ui"
+  ],
+  "display": "standalone"
+}
