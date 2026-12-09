@@ -18,8 +18,6 @@ This project is based on [Marble Roulette](https://github.com/lazygyu/roulette).
 
 Marbles are drawn at runtime as pixel-art question-mark boxes (`src/dotMarble.ts`); no streamer images are shipped.
 
-`assets/guest-character.png` (the guest character) is not covered by the MIT License. Rights remain with its rights holder.
-
 ## Fonts
 
 Fonts are loaded from public CDNs at runtime and are not redistributed in this repository: Galmuri11 (Lee Minseo, OFL-1.1), Do Hyeon, Press Start 2P and Noto Sans KR (Google Fonts, OFL-1.1).

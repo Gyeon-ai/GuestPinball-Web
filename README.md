@@ -26,4 +26,4 @@
 
 ## 이미지와 라이선스
 
-소스 코드는 MIT 라이선스입니다. `assets/guest-character.png`와 글꼴에 관한 내용은 `NOTICE.md`를 보세요.
+소스 코드는 MIT 라이선스입니다. 글꼴에 관한 내용은 `NOTICE.md`를 보세요.
