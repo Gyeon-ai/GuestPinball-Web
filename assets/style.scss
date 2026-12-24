@@ -2,14 +2,14 @@
 // 아래 색은 기본(회색) 판이고, 주소의 ?color= 값에 따라 src/guest.ts가 바꿔 끼운다.
 @font-face {
   font-family: 'Galmuri11';
-  src: url(https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11.woff2) format('woff2');
+  src: url(fonts/Galmuri11.woff2) format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
   font-family: 'Galmuri11';
-  src: url(https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11-Bold.woff2) format('woff2');
+  src: url(fonts/Galmuri11-Bold.woff2) format('woff2');
   font-weight: 700;
   font-display: swap;
 }

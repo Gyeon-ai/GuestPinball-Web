@@ -1,5 +1,6 @@
 {
   "site": "게스트",
   "images": null,
-  "manifestIcons": true
+  "manifestIcons": true,
+  "dotFonts": true
 }
