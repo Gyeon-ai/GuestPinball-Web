@@ -909,7 +909,7 @@ div.toast {
 }
 
 // ── 입장권 판(2026-12-04 시안): 종겜핀볼 Web 게스트 '입장권'과 같은 값 ──
-// 크림 칸(#fffaf0) + 남색 테두리 3px·그림자 6px(#23304a), 모서리 10px, 겨자 주 단추(#f2b134/#9c6f14),
+// 크림 칸(#fffaf0) + 남색 십자 도트 테두리 4px(#23304a), 모서리 각지게(2026-12-28 종겜핀볼 `SiteGuestDot`), 겨자 주 단추(#f2b134/#9c6f14),
 // 토마토 아이콘 칸(#e5533d/#9e2f1f). 글꼴은 기존 그대로. 경기장 안(캔버스 바탕·맵)은 그대로.
 $tk-navy: #23304a;
 $tk-paper: #fffaf0;
@@ -921,7 +921,8 @@ $tk-mustard: #f2b134;
 $tk-mustard-deep: #9c6f14;
 $tk-tomato: #e5533d;
 $tk-tomato-deep: #9e2f1f;
-$tk-frame: 0 0 0 3px $tk-navy, 6px 6px 0 3px $tk-navy;
+// 모서리가 한 칸 비는 십자 도트 테두리
+$tk-frame: 0 -4px 0 $tk-navy, 0 4px 0 $tk-navy, -4px 0 0 $tk-navy, 4px 0 0 $tk-navy;
 
 :root[data-palette='ticket'] {
   // 글꼴은 기존대로(2026-12-04 사용자 "글꼴은 기존대로 해줄래?")
@@ -935,8 +936,8 @@ $tk-frame: 0 0 0 3px $tk-navy, 6px 6px 0 3px $tk-navy;
 
     .brand-ball {
       background: $tk-tomato url('guest-icon-ticket.png') 50% 50% / 80% no-repeat;
-      border-radius: 6px;
-      box-shadow: 0 0 0 2px $tk-navy, 0 4px 0 2px $tk-tomato-deep;
+      border-radius: 0;
+      box-shadow: 0 4px 0 $tk-tomato-deep;
     }
 
     strong {
@@ -947,19 +948,19 @@ $tk-frame: 0 0 0 3px $tk-navy, 6px 6px 0 3px $tk-navy;
 
   .brand-editor {
     // 이름표에 붙는 쪽(왼쪽 위)만 각지게
-    border-radius: 0 10px 10px 10px;
+    border-radius: 0;
     box-shadow: $tk-frame;
 
     input {
       border: 3px solid $tk-navy;
-      border-radius: 6px;
+      border-radius: 0;
       background: $tk-input;
       color: $tk-ink;
     }
 
     #btnBrandCopy {
       border: 3px solid $tk-navy;
-      border-radius: 6px;
+      border-radius: 0;
       background: $tk-mustard;
       box-shadow: 0 4px 0 $tk-mustard-deep;
       color: $tk-ink;
@@ -971,14 +972,14 @@ $tk-frame: 0 0 0 3px $tk-navy, 6px 6px 0 3px $tk-navy;
   }
 
   #settings {
-    border-radius: 10px;
+    border-radius: 0;
     box-shadow: $tk-frame;
 
     &.game-running {
       box-shadow: none;
 
       div.right div.speed-row {
-        border-radius: 10px;
+        border-radius: 0;
         box-shadow: $tk-frame;
       }
     }
@@ -989,7 +990,7 @@ $tk-frame: 0 0 0 3px $tk-navy, 6px 6px 0 3px $tk-navy;
 
     textarea {
       border: 3px solid $tk-navy;
-      border-radius: 6px;
+      border-radius: 0;
       background: $tk-input;
       color: $tk-ink;
 
@@ -1003,7 +1004,7 @@ $tk-frame: 0 0 0 3px $tk-navy, 6px 6px 0 3px $tk-navy;
 
       button {
         border: 3px solid $tk-navy;
-        border-radius: 6px;
+        border-radius: 0;
         color: $tk-ink;
       }
 
@@ -1022,7 +1023,7 @@ $tk-frame: 0 0 0 3px $tk-navy, 6px 6px 0 3px $tk-navy;
     select,
     .dot-select {
       border: 3px solid $tk-navy;
-      border-radius: 6px;
+      border-radius: 0;
       background: $tk-input url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h16v2H0zM2 2h12v2H2zM4 4h8v2H4zM6 6h4v2H6z' fill='%2323304a'/%3E%3C/svg%3E") right 12px center no-repeat;
       color: $tk-ink;
     }
@@ -1033,7 +1034,7 @@ $tk-frame: 0 0 0 3px $tk-navy, 6px 6px 0 3px $tk-navy;
     }
 
     .dot-select-list {
-      border-radius: 8px;
+      border-radius: 0;
       background: $tk-paper;
       color: $tk-ink;
       box-shadow: $tk-frame;
@@ -1065,11 +1066,11 @@ $tk-frame: 0 0 0 3px $tk-navy, 6px 6px 0 3px $tk-navy;
       }
 
       &:first-child {
-        border-radius: 6px 0 0 6px;
+        border-radius: 0;
       }
 
       &:last-child {
-        border-radius: 0 6px 6px 0;
+        border-radius: 0;
       }
 
       &.active {
@@ -1089,7 +1090,7 @@ $tk-frame: 0 0 0 3px $tk-navy, 6px 6px 0 3px $tk-navy;
   }
 
   .result-timer-overlay {
-    border-radius: 10px;
+    border-radius: 0;
     background: $tk-paper;
     box-shadow: $tk-frame;
     color: $tk-ink;
@@ -1102,14 +1103,14 @@ $tk-frame: 0 0 0 3px $tk-navy, 6px 6px 0 3px $tk-navy;
     .result-timer-controls {
       input[type=number] {
         border: 3px solid $tk-navy;
-        border-radius: 6px;
+        border-radius: 0;
         background: $tk-input;
         color: $tk-ink;
       }
 
       button {
         border: 3px solid $tk-navy;
-        border-radius: 6px;
+        border-radius: 0;
         background: $tk-mustard;
         box-shadow: 0 4px 0 $tk-mustard-deep;
         color: $tk-ink;
@@ -1128,8 +1129,8 @@ $tk-frame: 0 0 0 3px $tk-navy, 6px 6px 0 3px $tk-navy;
     }
 
     .result-timer-actions button {
-      border: 2px solid $tk-navy;
-      border-radius: 6px;
+      border: 3px solid $tk-navy;
+      border-radius: 0;
       background: $tk-paper2;
       box-shadow: 0 3px 0 $tk-navy;
       color: $tk-ink;
